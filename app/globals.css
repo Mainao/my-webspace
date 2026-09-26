@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Registers the runtime CSS variables below as real Tailwind color
+   utilities (bg-surface, border-outline, ...). Without this, classes
+   referencing them are silently dropped since the variables live
+   outside the default `--color-*` theme namespace.
+
+   Naming convention: only @theme produces `--color-*` names (the
+   Tailwind utility tokens). Hand-written variables never use that
+   prefix, so a `--color-*` name always means "usable as a utility."
+   Page-level `--bg` / `--text` are raw-CSS-only (see body) and stay
+   unprefixed on purpose. */
+@theme inline {
+    --color-surface: var(--surface);
+    --color-outline: var(--outline);
+    --color-heading: var(--heading);
+
+    --color-panel: var(--panel);
+    --color-panel-hover: var(--panel-hover);
+    --color-surface-muted: var(--surface-muted);
+    --color-card: var(--card);
+    --color-envelope: var(--envelope);
+    --color-envelope-flap: var(--envelope-flap);
+}
+
+:root {
+    /* Page base (raw-CSS-only — applied by `body`, not exposed as utilities) */
+    --bg: #e5dec9;
+    --text: #262626;
+
+    /* Surfaces + text */
+    --surface: #f7f3e8;
+    --outline: #1c1c1c;
+    --heading: #1c1c1c;
+
+    /* Panels (header cells, envelope CTA) */
+    --panel: #f7f3e8;
+    --panel-hover: #fffdf7;
+    --surface-muted: #f2ede0;
+    --card: #fefcf6;
+
+    /* Envelope graphic */
+    --envelope: #e8dab5;
+    --envelope-flap: #decda3;
+
+    /* Grid (graph) paper */
+    --paper-grid-bg: #f7f3e8;
+    --paper-grid-line: rgba(140, 130, 115, 0.12);
+
+    /* Lined paper */
+    --paper-lined-bg: #fffef8;
+    --paper-lined-line: rgba(0, 0, 0, 0.08);
+
+    /* Retro offset shadow (one color drives all sizes) */
+    --shadow-retro-color: rgba(35, 35, 35, 0.9);
+
+    /* Scrollbar */
+    --scrollbar-track: #f1ede0;
+    --scrollbar-thumb: #c5beaa;
+    --scrollbar-thumb-hover: #a39c86;
+}
+
+.dark {
+    --bg: #12100e;
+    --text: #e7e5e4;
+
+    --surface: #1a1714;
+    --outline: #44403c;
+    --heading: #f5f5f4;
+
+    --panel: #201d19;
+    --panel-hover: #28241f;
+    --surface-muted: #181613;
+    --card: #28241e;
+
+    --envelope: #3d372e;
+    --envelope-flap: #322c24;
+
+    --paper-grid-bg: #171513;
+    --paper-grid-line: rgba(255, 255, 255, 0.05);
+
+    --paper-lined-bg: #25221d;
+    --paper-lined-line: rgba(255, 255, 255, 0.08);
+
+    --shadow-retro-color: rgba(0, 0, 0, 0.97);
+
+    --scrollbar-track: #23201a;
+    --scrollbar-thumb: #4a4438;
+    --scrollbar-thumb-hover: #615a4b;
+}
+
+/* =========================================================
+   Font utilities
+   Font families come from next/font (see layout.tsx). Each
+   variable carries its own fallback stack from next/font, so
+   no manual fallback is needed here.
+   ========================================================= */
+@layer utilities {
+    .font-pixel {
+        font-family: var(--font-pixel);
+    }
+    .font-handwriting {
+        font-family: var(--font-handwriting);
+    }
+    .font-mono-custom {
+        font-family: var(--font-mono);
+    }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+body {
+    font-family: var(--font-mono);
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* =========================================================
+   Paper backgrounds
+   ========================================================= */
+.bg-grid-paper {
+    background-color: var(--paper-grid-bg);
+    background-image:
+        linear-gradient(to right, var(--paper-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--paper-grid-line) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-lined-paper {
+    background-color: var(--paper-lined-bg);
+    background-image: linear-gradient(
+        to bottom,
+        transparent 95%,
+        var(--paper-lined-line) 95%
+    );
+    background-size: 100% 24px;
+}
+
+/* =========================================================
+   Retro offset box shadows
+   ========================================================= */
+.shadow-retro {
+    box-shadow: 4px 4px 0 0 var(--shadow-retro-color);
+}
+.shadow-retro-sm {
+    box-shadow: 2px 2px 0 0 var(--shadow-retro-color);
+}
+.shadow-retro-lg {
+    box-shadow: 6px 6px 0 0 var(--shadow-retro-color);
+}
+
+/* =========================================================
+   Torn paper zig-zag edge
+   ========================================================= */
+.torn-edge {
+    clip-path: polygon(
+        0% 0%,
+        5% 3%,
+        10% 0%,
+        15% 4%,
+        20% 1%,
+        25% 4%,
+        30% 0%,
+        35% 3%,
+        40% 1%,
+        45% 4%,
+        50% 0%,
+        55% 3%,
+        60% 1%,
+        65% 4%,
+        70% 0%,
+        75% 3%,
+        80% 1%,
+        85% 4%,
+        90% 0%,
+        95% 3%,
+        100% 0%,
+        100% 100%,
+        95% 97%,
+        90% 100%,
+        85% 96%,
+        80% 99%,
+        75% 96%,
+        70% 100%,
+        65% 97%,
+        60% 99%,
+        55% 96%,
+        50% 100%,
+        45% 97%,
+        40% 99%,
+        35% 96%,
+        30% 100%,
+        25% 97%,
+        20% 99%,
+        15% 96%,
+        10% 100%,
+        5% 97%,
+        0% 100%
+    );
+}
+
+/* =========================================================
+   Modal (components/ui/Modal.tsx)
+   Closing duration must stay in sync with CLOSE_DURATION (280ms)
+   exported from the component — the dialog waits for the closing
+   animation to finish before calling dialog.close().
+   ========================================================= */
+dialog::backdrop {
+    background-color: var(--shadow-retro-color);
+    opacity: 0.55;
+}
+
+/* Centers explicitly rather than relying on the browser's default
+   `margin: auto` dialog centering, which behaves inconsistently once a
+   custom width/animation is involved. Kept alive via animation-fill-mode:
+   forwards on both keyframes so the translate persists once each
+   animation ends, not just mid-animation. */
+dialog[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes dialog-fade-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes dialog-fade-out {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+}
+
+.dialog-opening {
+    animation: dialog-fade-in 200ms ease-out forwards;
+}
+
+.dialog-closing {
+    animation: dialog-fade-out 280ms ease-in forwards;
+}
+
+/* =========================================================
+   Custom scrollbar
+   ========================================================= */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
