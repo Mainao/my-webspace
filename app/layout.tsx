@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Press_Start_2P, Gaegu, Space_Mono } from "next/font/google";
+import { Press_Start_2P, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Provider } from "@/providers/ThemeProvider";
 
@@ -8,19 +9,42 @@ const pressStart = Press_Start_2P({
     subsets: ["latin"],
     variable: "--font-pixel",
     display: "optional",
+    adjustFontFallback: false,
+    fallback: [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "monospace",
+    ],
+    preload: false,
 });
 
-const gaegu = Gaegu({
-    weight: "400",
-    subsets: ["latin"],
+const gaegu = localFont({
+    src: [
+        { path: "./fonts/gaegu-400.woff2", weight: "400", style: "normal" },
+        { path: "./fonts/gaegu-700.woff2", weight: "700", style: "normal" },
+    ],
     variable: "--font-handwriting",
-    display: "optional",
+    display: "swap",
+    preload: true,
+    adjustFontFallback: "Arial",
+    fallback: ["system-ui", "sans-serif"],
 });
 
 const spaceMono = Space_Mono({
     weight: ["400", "700"],
     subsets: ["latin"],
     variable: "--font-mono",
+    display: "swap",
+    fallback: [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "monospace",
+    ],
+    preload: false,
 });
 
 export const metadata: Metadata = {
