@@ -8,8 +8,7 @@ const pressStart = Press_Start_2P({
     weight: "400",
     subsets: ["latin"],
     variable: "--font-pixel",
-    display: "optional",
-    adjustFontFallback: false,
+    display: "swap",
     fallback: [
         "ui-monospace",
         "SFMono-Regular",
@@ -17,7 +16,6 @@ const pressStart = Press_Start_2P({
         "Consolas",
         "monospace",
     ],
-    preload: false,
 });
 
 const gaegu = localFont({
